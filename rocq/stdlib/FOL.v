@@ -1,0 +1,2 @@
+Require Import mappings.
+Definition lp_u00ac_u2203 : forall v1086 : Type', forall v1087 : v1086 -> Prop, (~ (ex_ v1086 (fun v1089 : v1086 => v1087 v1089))) -> @all v1086 (fun v1090 : v1086 => ~ (v1087 v1090)) := fun v1091 : Type' => fun v1092 : v1091 -> Prop => fun v1094 : ~ (ex_ v1091 (fun v1095 : v1091 => v1092 v1095)) => fun v1096 : v1091 => fun v1097 : v1092 v1096 => v1094 (@ex_intro v1091 (fun v1098 : v1091 => v1092 v1098) v1096 v1097).

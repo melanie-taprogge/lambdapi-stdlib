@@ -1,0 +1,289 @@
+{
+  "baseline_revision": "b166559",
+  "source_revision": "42fdcbf07e7fd2e3318d74b37599bea2cdcf6b73",
+  "protected_declarations": [
+    "Conj.conj_transform",
+    "Nat.evenS",
+    "Nat.even_addnn",
+    "Nat.odd_addnnS",
+    "Nat.addnnS≠addnn"
+  ],
+  "exclusions": [
+    {
+      "declaration": "Bool.xorbᵢ₁",
+      "stage": "rocq_check",
+      "reason": "The new xorb operation has no computational Rocq mapping; the proof needs xorb true b to reduce to not b.",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Bool.xorbᵢ₂",
+      "stage": "rocq_check",
+      "reason": "The proof requires xorb false b to reduce to b, but xorb is an unmapped rewrite-defined operation.",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Bool.xorbₑ",
+      "stage": "rocq_check",
+      "reason": "File \"./Bool.v\", line 38, characters 773-778:\nError:\nIn environment\nv5980 : bool\nv5981 : bool\nv5982 : istrue (xorb true v5980)\nv5983 : istrue true -> istrue (lp_negb v5980) -> istrue v5981\nv5984 : istrue (lp_negb true) -> istrue v5980 -> istrue v5981\nThe term \"v5982\" has type \"istrue (xorb true v5980)\"\nwhile it is expected to have type \"istrue (lp_negb v5980)\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.ind_Prod",
+      "stage": "rocq_check",
+      "reason": "File \"./Prod.v\", line 4, characters 156-187:\nError:\nIn environment\nv4589 : Type'\nv4590 : Type'\nv4591 : Prod v4589 v4590 -> Prop\nv4594 : v4589\nv4595 : v4590\nThe term \"lp_pair v4589 v4590 v4594 v4595\" has type\n \"type (lp_prod_type v4589 v4590)\"\nwhile it is expected to have type \"Prod v4589 v4590\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.prodExt",
+      "stage": "dependency_check",
+      "reason": "Prod.prodExt depends on excluded Prod.ind_Prod; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.eq_pair",
+      "stage": "dependency_check",
+      "reason": "Prod.eq_pair depends on excluded Prod.prodExt; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.eq_×_iff",
+      "stage": "dependency_check",
+      "reason": "Prod.eq_×_iff depends on excluded Prod.eq_pair; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.map_×_id",
+      "stage": "dependency_check",
+      "reason": "Prod.map_×_id depends on excluded Prod.prodExt; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.swap_×_invol",
+      "stage": "dependency_check",
+      "reason": "Prod.swap_×_invol depends on excluded Prod.prodExt; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Prod.pairing_uniq",
+      "stage": "dependency_check",
+      "reason": "Prod.pairing_uniq depends on excluded Prod.prodExt; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.div2_addnn",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 206, characters 162-199:\nError:\nThe term \"eq_refl\" has type \"div2 (lp_add 0 0) = div2 (lp_add 0 0)\"\nwhile it is expected to have type \"div2 (lp_add 0 0) = 0\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.div2_mul2n",
+      "stage": "dependency_check",
+      "reason": "Nat.div2_mul2n depends on excluded Nat.div2_addnn; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.div2_bitwise",
+      "stage": "dependency_check",
+      "reason": "Nat.div2_bitwise depends on excluded Nat.div2_mul2n; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.testbit_bitwise_1",
+      "stage": "dependency_check",
+      "reason": "Nat.testbit_bitwise_1 depends on excluded Nat.div2_bitwise; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.testbit_bitwise_2",
+      "stage": "dependency_check",
+      "reason": "Nat.testbit_bitwise_2 depends on excluded Nat.div2_bitwise; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.land_spec",
+      "stage": "dependency_check",
+      "reason": "Nat.land_spec depends on excluded Nat.testbit_bitwise_1; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.ldiff_spec",
+      "stage": "dependency_check",
+      "reason": "Nat.ldiff_spec depends on excluded Nat.testbit_bitwise_1; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.lor_spec",
+      "stage": "dependency_check",
+      "reason": "Nat.lor_spec depends on excluded Nat.testbit_bitwise_2; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.xor_spec",
+      "stage": "dependency_check",
+      "reason": "Nat.xor_spec depends on excluded Nat.testbit_bitwise_2; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.shiftl_spec",
+      "stage": "dependency_check",
+      "reason": "Nat.shiftl_spec depends on excluded Nat.div2_mul2n; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.div2_addnnS",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 206, characters 171-212:\nError:\nThe term \"eq_refl\" has type \"div2 (S (lp_add 0 0)) = div2 (S (lp_add 0 0))\"\nwhile it is expected to have type \"div2 (S (lp_add 0 0)) = 0\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.div2_mul2nS",
+      "stage": "dependency_check",
+      "reason": "Nat.div2_mul2nS depends on excluded Nat.div2_addnnS; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.leq_div2",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 206, characters 151-152:\nError:\nThe term \"I\" has type \"True\" while it is expected to have type\n \"istrue (lp_leq (div2 0) 0)\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.leq_div2Sn",
+      "stage": "dependency_check",
+      "reason": "Nat.leq_div2Sn depends on excluded Nat.leq_div2; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.leq_div2_leqS",
+      "stage": "dependency_check",
+      "reason": "Nat.leq_div2_leqS depends on excluded Nat.leq_div2Sn; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.even_div2",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 206, characters 269-313:\nError:\nIn environment\nv44259 : istrue (lp_even 0)\nThe term \"eq_refl\" has type\n \"lp_add (div2 0) (div2 0) = lp_add (div2 0) (div2 0)\"\nwhile it is expected to have type \"lp_add (div2 0) (div2 0) = 0\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.odd_div2",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 206, characters 361-417:\nError:\nIn environment\nv44271 : istrue (odd 1)\nThe term \"eq_refl\" has type\n \"S (lp_add (div2 1) (div2 1)) = S (lp_add (div2 1) (div2 1))\"\nwhile it is expected to have type \"S (lp_add (div2 1) (div2 1)) = 1\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.testbit_0_l",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 216, characters 134-166:\nError:\nThe term \"eq_refl\" has type \"testbit 0 0 = testbit 0 0\"\nwhile it is expected to have type \"testbit 0 0 = false\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.odd_bitwise",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 221, characters 311-2754:\nError:\nIn environment\nv44336 : bool -> bool -> bool\nv44339 : nat\nv44340 : nat\nv44341 : nat\nThe term\n \"or_elim (v44336 (odd v44340) (odd v44341) = true)\n    (v44336 (odd v44340) (odd v44341) = false)\n    (odd\n       (lp_add (lp_if (v44336 (odd v44340) (odd v44341)) nat_type _1 0)\n          (lp_mul _2 (bitwise v44336 v44339 (div2 v44340) (div2 v44341)))) =\n     v44336 (odd v44340) (odd v44341))\n    (case_𝔹 (v44336 (odd v44340) (odd v44341)))\n    (fun v44342 : v44336 (odd v44340) (odd v44341) = true =>\n     ind_eq v44342\n       (fun v44343 : bool_type =>\n        odd\n          (lp_add (lp_if v44343 nat_type _1 0)\n             (lp_mul _2 (bitwise v44336 v44339 (div2 v44340) (div2 v44341)))) =\n        v44343)\n       (ind_eq\n          (addnC _1\n             (lp_mul _2 (bitwise v44336 v44339 (div2 v44340) (div2 v44341))))\n          (fun v44344 : nat_type => odd v44344 = true)\n          (odd_spec\n             (lp_add\n                (lp_mul _2\n                   (bitwise v44336 v44339 (div2 v44340) (div2 v44341)))\n                _1)\n             (ex_intro\n                (fun v44345 : nat_type =>\n                 lp_add (lp_mul _2 v44345) _1 =\n                 lp_add\n                   (lp_mul _2\n                      (bitwise v44336 v44339 (div2 v44340) (div2 v44341)))\n                   _1)\n                (bitwise v44336 v44339 (div2 v44340) (div2 v44341)) eq_refl))))\n    (fun v44346 : v44336 (odd v44340) (odd v44341) = false =>\n     ind_eq v44346\n       (fun v44347 : bool_type =>\n        odd\n          (lp_add (lp_if v44347 nat_type _1 0)\n             (lp_mul _2 (bitwise v44336 v44339 (div2 v44340) (div2 v44341)))) =\n        v44347)\n       (ind_eq (addn0 (bitwise v44336 v44339 (div2 v44340) (div2 v44341)))\n          (fun v44348 : nat_type =>\n           lp_negb\n             (lp_even\n                (lp_add (bitwise v44336 v44339 (div2 v44340) (div2 v44341))\n                   v44348)) =\n           false)\n          (feq bool_t",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Nat.shiftr_spec",
+      "stage": "rocq_check",
+      "reason": "File \"./Nat.v\", line 221, characters 550-617:\nError:\nIn environment\nv44492 : nat\nv44495 : nat\nThe term \"eq_refl\" has type\n \"testbit (lp_u003e_u003e_u003e v44492 0) v44495 =\n  testbit (lp_u003e_u003e_u003e v44492 0) v44495\"\nwhile it is expected to have type\n \"testbit (lp_u003e_u003e_u003e v44492 0) v44495 = testbit v44492 v44495\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.<_compat_mul",
+      "stage": "rocq_check",
+      "reason": "File \"./Z.v\", line 107, characters 732-745:\nError: The reference lp_u21d4_refl was not found in the current environment.\nDid you mean lp_u2264_refl, lp_u2265_refl or lp_u2250_refl?",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.<_compat_mul_pos",
+      "stage": "dependency_check",
+      "reason": "Z.<_compat_mul_pos depends on excluded Z.<_compat_mul; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.≤_compat_mul",
+      "stage": "rocq_check",
+      "reason": "File \"./Z.v\", line 107, characters 776-789:\nError: The reference lp_u21d4_refl was not found in the current environment.\nDid you mean lp_u2264_refl, lp_u2265_refl or lp_u2250_refl?",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.>_compat_mul",
+      "stage": "rocq_check",
+      "reason": "File \"./Z.v\", line 107, characters 820-833:\nError: The reference lp_u21d4_refl was not found in the current environment.\nDid you mean lp_u2264_refl, lp_u2265_refl or lp_u2250_refl?",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.≥_compat_mul",
+      "stage": "rocq_check",
+      "reason": "File \"./Z.v\", line 107, characters 776-789:\nError: The reference lp_u21d4_refl was not found in the current environment.\nDid you mean lp_u2264_refl, lp_u2265_refl or lp_u2250_refl?",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.<_compat_mul_neg",
+      "stage": "rocq_check",
+      "reason": "File \"./Z.v\", line 109, characters 1254-1267:\nError: The reference lp_u21d4_refl was not found in the current environment.\nDid you mean lp_u2264_refl, lp_u2265_refl or lp_u2250_refl?",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "Z.≤_compat_mul_neg",
+      "stage": "rocq_check",
+      "reason": "File \"./Z.v\", line 109, characters 1298-1311:\nError: The reference lp_u21d4_refl was not found in the current environment.\nDid you mean lp_u2264_refl, lp_u2265_refl or lp_u2250_refl?",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.size_split",
+      "stage": "rocq_check",
+      "reason": "File \"./List.v\", line 138, characters 618-856:\nError:\nIn environment\nv102034 : Type'\nThe term \"eq_refl\" has type\n \"lp_add\n    (lp_size v102034\n       (lp_fst (lp_list_type v102034) (lp_list_type v102034)\n          (split v102034 (lp_nil v102034))))\n    (lp_size v102034\n       (lp_snd (lp_list_type v102034) (lp_list_type v102034)\n          (split v102034 (lp_nil v102034)))) =\n  lp_add\n    (lp_size v102034\n       (lp_fst (lp_list_type v102034) (lp_list_type v102034)\n          (split v102034 (lp_nil v102034))))\n    (lp_size v102034\n       (lp_snd (lp_list_type v102034) (lp_list_type v102034)\n          (split v102034 (lp_nil v102034))))\"\nwhile it is expected to have type\n \"lp_add\n    (lp_size v102034\n       (lp_fst (lp_list_type v102034) (lp_list_type v102034)\n          (split v102034 (lp_nil v102034))))\n    (lp_size v102034\n       (lp_snd (lp_list_type v102034) (lp_list_type v102034)\n          (split v102034 (lp_nil v102034)))) =\n  lp_size v102034 (lp_nil v102034)\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.size_split1",
+      "stage": "dependency_check",
+      "reason": "List.size_split1 depends on excluded List.size_split; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.size_split2",
+      "stage": "dependency_check",
+      "reason": "List.size_split2 depends on excluded List.size_split; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.size_mergesort",
+      "stage": "dependency_check",
+      "reason": "List.size_mergesort depends on excluded List.size_split1; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.count_mergesort",
+      "stage": "dependency_check",
+      "reason": "List.count_mergesort depends on excluded List.size_split1; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.perm_eq_mergesort",
+      "stage": "dependency_check",
+      "reason": "List.perm_eq_mergesort depends on excluded List.count_mergesort; assess this declaration separately",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.count_split",
+      "stage": "rocq_check",
+      "reason": "File \"./List.v\", line 138, characters 740-996:\nError:\nIn environment\nv102047 : Type'\nv102048 : v102047 -> bool\nThe term \"eq_refl\" has type\n \"lp_add\n    (lp_count v102047 v102048\n       (lp_fst (lp_list_type v102047) (lp_list_type v102047)\n          (split v102047 (lp_nil v102047))))\n    (lp_count v102047 v102048\n       (lp_snd (lp_list_type v102047) (lp_list_type v102047)\n          (split v102047 (lp_nil v102047)))) =\n  lp_add\n    (lp_count v102047 v102048\n       (lp_fst (lp_list_type v102047) (lp_list_type v102047)\n          (split v102047 (lp_nil v102047))))\n    (lp_count v102047 v102048\n       (lp_snd (lp_list_type v102047) (lp_list_type v102047)\n          (split v102047 (lp_nil v102047))))\"\nwhile it is expected to have type\n \"lp_add\n    (lp_count v102047 v102048\n       (lp_fst (lp_list_type v102047) (lp_list_type v102047)\n          (split v102047 (lp_nil v102047))))\n    (lp_count v102047 v102048\n       (lp_snd (lp_list_type v102047) (lp_list_type v102047)\n          (split v102047 (lp_nil v102047)))) =\n  lp_count v102047 v102048 (lp_nil v102047)\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.size_merge",
+      "stage": "rocq_check",
+      "reason": "File \"./List.v\", line 138, characters 611-695:\nError:\nIn environment\nv102093 : Type'\nv102094 : v102093 -> v102093 -> bool\nv102099 : list v102093\nThe term \"eq_refl\" has type\n \"lp_size v102093 (merge v102093 v102094 (lp_nil v102093) v102099) =\n  lp_size v102093 (merge v102093 v102094 (lp_nil v102093) v102099)\"\nwhile it is expected to have type\n \"lp_size v102093 (merge v102093 v102094 nil v102099) =\n  lp_add (lp_size v102093 nil) (lp_size v102093 v102099)\".",
+      "introduced_since_baseline": true
+    },
+    {
+      "declaration": "List.count_merge",
+      "stage": "rocq_check",
+      "reason": "File \"./List.v\", line 138, characters 733-826:\nError:\nIn environment\nv102124 : Type'\nv102125 : v102124 -> bool\nv102127 : v102124 -> v102124 -> bool\nv102132 : list v102124\nThe term \"eq_refl\" has type\n \"lp_count v102124 v102125 (merge v102124 v102127 (lp_nil v102124) v102132) =\n  lp_count v102124 v102125 (merge v102124 v102127 (lp_nil v102124) v102132)\"\nwhile it is expected to have type\n \"lp_count v102124 v102125 (merge v102124 v102127 nil v102132) =\n  lp_add (lp_count v102124 v102125 nil) (lp_count v102124 v102125 v102132)\".",
+      "introduced_since_baseline": true
+    }
+  ]
+}
