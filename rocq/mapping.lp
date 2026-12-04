@@ -23,6 +23,13 @@ builtin "Type'" ≔ Sets.Set;
 builtin "nat" ≔ Sets.{|ι|};
 builtin "el" ≔ Sets.el;
 
+// Polymorphism
+builtin "Scheme" ≔ Polymorphism.Scheme;
+builtin "scheme_type" ≔ Polymorphism.{|τₛ|};
+builtin "mono_scheme" ≔ Polymorphism.{|↑|};
+builtin "forall_scheme" ≔ Polymorphism.{|∀ₛ|};
+builtin "forall_prop" ≔ Polymorphism.{|∀ₚ|};
+
 // Prod
 builtin "prod" ≔ Prod.Prod;
 builtin "prod" ≔ Prod.{|×|};

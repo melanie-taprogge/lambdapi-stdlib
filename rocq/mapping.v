@@ -17,6 +17,14 @@ Proof. intros [h|h] pr qr; auto. Qed.
 
 Record Type' := { type :> Type; el : type }.
 
+(* Polymorphism: schemes are native types in a universe above monotypes. *)
+
+Definition Scheme := Type.
+Definition scheme_type (s : Scheme) : Type := s.
+Definition mono_scheme (a : Type') : Scheme := type a.
+Definition forall_scheme (s : Type' -> Scheme) : Scheme := forall a : Type', s a.
+Definition forall_prop (p : Type' -> Prop) : Prop := forall a : Type', p a.
+
 (* FOL *)
 
 Definition all {a : Type'} (P: a -> Prop) : Prop := forall x:a, P x.
