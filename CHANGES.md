@@ -3,6 +3,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unrelease
+
+### Added
+- rocq/ sub-directory: automatic translation to Rocq
+
+### Changed
+- PropExt: renamed a few lemmas, and removed a few equational lemmas that were instances of other lemmas (#89)
+- Z: definition of sign renamed into sgn (return 0 on 0), and changed the definitions of ≤, <, >, ≥ to something of the form (istrue _)
+
+### Fixed
+- Nat: added missing proofs of a few lemmas (Odd2, even_spec, odd_spec)
+
 ## 2.0.0 (2026-11-07)
 
 ### Added
