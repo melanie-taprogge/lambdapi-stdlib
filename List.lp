@@ -1404,7 +1404,6 @@ begin
         refine subset_cons_r beq x0 l0 l0 l0⊆l0;}
 end;
 
-
 // is_prefix
 
 symbol is_prefix [a] : (τ a → τ a → 𝔹) → 𝕃 a → 𝕃 a → 𝔹;
@@ -1655,7 +1654,6 @@ begin
         {assume x0 l0 h0; simplify; rewrite istrue=true (beq_rfl x0);
         refine subset_cons_filter_not beq beq_sym beq_correct l0 (undup_first beq l0) x0 h0}
 end;
-
 
 // map
 
