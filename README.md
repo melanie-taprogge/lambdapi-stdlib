@@ -1,5 +1,5 @@
-Standard library of [Lambdapi](https://github.com/Deducteam/lambdapi)
-=====================================================================
+[Lambdapi](https://github.com/Deducteam/lambdapi) Standard library
+==================================================================
 
 - `Bool`: booleans
 - `Classic`: classical logic
@@ -16,15 +16,16 @@ Standard library of [Lambdapi](https://github.com/Deducteam/lambdapi)
 - `HOL`: higher-order logic
 - `Impred`: impredicativity (quantification on propositions)
 - `List`: polymorphic lists
+- `N`: binary natural numbers
 - `NaryFun`: n-ary functions and relations
 - `Nat`: unary natural numbers
 - `Option`: option type
 - `Pos`: positive binary integers
 - `Prod`: Cartesian product
-- `PropExt`: propositional extensionality
 - `Prop`: propositional logic
-- `QuotientExample`: example of quotient type
+- `PropExt`: propositional extensionality
 - `Quotient`: quotient types
+- `QuotientExample`: example of quotient type
 - `Set`: type of type codes
 - `String`: builtin string type
 - `Subset`: subset types
@@ -65,3 +66,27 @@ Installation from the sources
 ```
 opam install .
 ```
+
+Automatic translation to Rocq
+-----------------------------
+
+Requirement: lambdapi commit >= 1b62343b > 4.0.0 (5 December 2026)
+
+```
+cd rocq
+make
+```
+
+See [rocq/README.md](https://github.com/Deducteam/lambdapi-stdlib/tree/rocq/rocq) for more details.
+
+Automatic translation to Lean
+-----------------------------
+
+Requirement: lambdapi commit >= 1b62343b > 4.0.0 (5 December 2026)
+
+```
+cd lean
+make
+```
+
+See [lean/README.md](https://github.com/Deducteam/lambdapi-stdlib/tree/lean/lean) for more details.
